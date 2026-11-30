@@ -46,7 +46,8 @@ export function kudosityAddToList(config: KudosityConfig = {}) {
   return tool({
     description:
       "Add one contact to an existing Kudosity contact list. " +
-      "If the number is already on the list it is ignored, not updated. " +
+      "If the number is already an active contact on the list, the API rejects the request with the error code KEY_EXISTS and doesn't update the contact. " +
+      "If the number has opted out, the API rejects the request with the error code OPTOUT. " +
       "Pass `countrycode` rather than reformatting local numbers yourself.",
     inputSchema: z.object({
       list_id: z.number().int().describe("ID of the list to add the contact to."),
